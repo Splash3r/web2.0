@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="sky-container">
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+    </div>
+    <div class="gifts">
+ <div class="timer">
+  <div class="timer__item timer__days">00</div>
+  <div class="separator">:</div>
+  <div class="timer__item timer__hours">00</div>
+  <div class="separator">:</div>
+  <div class="timer__item timer__minutes">00</div>
+  <div class="separator">:</div>
+  <div class="timer__item timer__seconds">00</div>
+</div>
+</div>
+<div class="promo-mini-container">
+        <button class="promo-generator-btn" id="promoGeneratorBtn">🎁 Получить промокод</button>
+        
+        <div class="promo-window" id="promoWindow">
+            <div class="promo-header">
+                <h3 class="promo-title">Праздничный промокод</h3>
+                <button class="close-btn" id="closePromoBtn">×</button>
+            </div>
+            
+            <div class="promo-display" id="promoDisplay">
+                Нажмите "Сгенерировать"
+            </div>
+            
+            <button class="generate-btn" id="generatePromoBtn">✨ Сгенерировать</button>
+            <button class="copy-btn" id="copyPromoBtn" disabled>📋 Копировать</button>
+            
+            <div class="promo-info">
+                Формат: NEW_YEAR-XXX-XXXX-XXX
+            </div>
+        </div>
+    </div>
+     <div class="quest-launcher">
+        <a href="quest.html" class="quest-launcher-btn pulse">
+            <span>🎮</span>
+            Новогодний квест
+        </a>
+        
+        <div class="quest-tooltip">
+            <h3>🎅 Помоги Деду Морозу!</h3>
+            <p>Пройти увлекательный новогодний квест с загадками и головоломками. Собери подарки и получи особый промокод!</p>
+        </div>
+    </div>
+<button id="fireworkButton">Запустить салют!</button>
+<canvas id="canvas"></canvas>
+<script src="script.js"></script>
+
+</body>
+</html>

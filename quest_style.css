@@ -1,0 +1,399 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #0d47a1, #311b92);
+    color: white;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.quest-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.quest-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    color: #FFD700;
+}
+
+.subtitle {
+    color: #BBDEFB;
+    font-size: 1.2em;
+}
+
+.quest-progress {
+    display: flex;
+    justify-content: space-between;
+    margin: 30px 0;
+    position: relative;
+}
+
+.progress-step {
+    text-align: center;
+    flex: 1;
+    position: relative;
+    z-index: 2;
+}
+
+.step-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #37474F;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    font-size: 24px;
+    border: 3px solid transparent;
+    transition: all 0.3s;
+}
+
+.step-circle.active {
+    background: #FF9800;
+    border-color: #FFD700;
+    transform: scale(1.1);
+}
+
+.step-circle.completed {
+    background: #4CAF50;
+    border-color: #81C784;
+}
+
+.progress-line {
+    position: absolute;
+    top: 25px;
+    left: 10%;
+    right: 10%;
+    height: 4px;
+    background: #37474F;
+    z-index: 1;
+}
+
+.progress-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: #4CAF50;
+    width: 0%;
+    transition: width 0.5s ease;
+}
+
+.quest-content {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 30px;
+    margin: 20px 0;
+    min-height: 300px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.quest-task {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.quest-task.active {
+    display: block;
+}
+
+.task-title {
+    color: #FFD700;
+    font-size: 1.5em;
+    margin-bottom: 20px;
+}
+
+.task-description {
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    color: #E3F2FD;
+}
+
+.hidden-objects {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.object-item {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 14px;
+}
+
+.object-item:hover {
+    transform: translateY(-5px);
+    border-color: #FFD700;
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.2);
+}
+
+.object-item.found {
+    background: rgba(76, 175, 80, 0.3);
+    border-color: #4CAF50;
+}
+
+.puzzle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.puzzle-piece {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.puzzle-piece:hover {
+    background: rgba(255, 215, 0, 0.2);
+    transform: scale(1.05);
+}
+
+.children-container {
+    display: flex;
+    justify-content: space-around;
+    margin: 30px 0;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.gift-dropzone {
+    padding: 20px;
+    border: 2px dashed #FFD700;
+    border-radius: 10px;
+    min-width: 150px;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.child-name {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.gift-slot {
+    font-size: 30px;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gifts-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.draggable-gift {
+    padding: 15px 25px;
+    background: linear-gradient(45deg, #E91E63, #9C27B0);
+    border-radius: 10px;
+    cursor: grab;
+    font-size: 16px;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.draggable-gift:hover {
+    transform: translateY(-3px);
+    border-color: #FFD700;
+    box-shadow: 0 5px 15px rgba(233, 30, 99, 0.3);
+}
+
+.draggable-gift:nth-child(2) {
+    background: linear-gradient(45deg, #2196F3, #3F51B5);
+}
+
+.draggable-gift:nth-child(3) {
+    background: linear-gradient(45deg, #4CAF50, #2E7D32);
+}
+
+.quest-message {
+    text-align: center;
+    margin-top: 20px;
+    min-height: 40px;
+    color: #FFD700;
+    font-size: 18px;
+}
+
+.inventory {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    min-height: 70px;
+    align-items: center;
+}
+
+.inventory-title {
+    font-weight: bold;
+    color: #FFD700;
+}
+
+.inventory-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.quest-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+
+.quest-btn {
+    background: linear-gradient(45deg, #2196F3, #0D47A1);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 16px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.quest-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(33, 150, 243, 0.4);
+}
+
+.quest-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.quest-btn.next {
+    background: linear-gradient(45deg, #4CAF50, #2E7D32);
+}
+
+.quest-btn.restart {
+    background: linear-gradient(45deg, #FF9800, #EF6C00);
+}
+
+.reward-screen {
+    text-align: center;
+    padding: 40px;
+    display: none;
+}
+
+.reward-screen.active {
+    display: block;
+    animation: fadeIn 1s ease;
+}
+
+.reward-text {
+    font-size: 1.5em;
+    margin-bottom: 30px;
+}
+
+.reward-code {
+    font-size: 1.2em;
+    background: rgba(255, 215, 0, 0.1);
+    padding: 25px;
+    border-radius: 15px;
+    margin: 20px 0;
+}
+
+.promo-code {
+    font-family: 'Courier New', monospace;
+    font-size: 1.8em;
+    color: #FFD700;
+    margin: 15px 0;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    border: 2px dashed #FFD700;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.firework {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10000;
+}
+
+@media (max-width: 768px) {
+    .hidden-objects {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .children-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .quest-progress {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    
+    .progress-step {
+        flex: 0 0 calc(50% - 10px);
+    }
+    
+    .progress-line {
+        display: none;
+    }
+}

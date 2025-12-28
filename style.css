@@ -1,0 +1,561 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    text-align: center;
+    background-image: url(задний.jpg);
+    background-size: cover;display: flex;
+        margin: 0;
+        align-items: center;
+        justify-content: center;
+        
+}
+
+.sky-container {
+    position: absolute;
+    width: 100vh;
+    height: 100vh;
+    transform: rotateZ(45deg);
+}
+
+.star {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 1px;
+    background: linear-gradient(-45deg, #5f91ff, rgba(0, 0, 255, 0));
+    filter: drop-shadow(0 0 5px #2557bb);
+    animation:
+        tail 3000ms ease-in-out infinite,
+        shooting 3000ms ease-in-out infinite;
+}
+
+.star::before,
+.star::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(-45deg, rgba(0, 0, 255, 0), #5f91ff, rgba(0, 0, 255, 0));
+    border-radius: 100%;
+    transform: translateX(50%) rotateZ(45deg);
+    animation: shining 3000ms ease-in-out infinite;
+}
+
+.star::after {
+    transform: translateX(50%) rotateZ(-45deg);
+}
+
+@keyframes shining {
+    0% {
+        width: 0;
+    }
+
+    50% {
+        width: 50px;
+    }
+
+    100% {
+        width: 0;
+    }
+}
+
+@keyframes tail {
+    0% {
+        width: 0;
+    }
+
+    30% {
+        width: 100px;
+    }
+
+    100% {
+        width: 0;
+    }
+}
+
+@keyframes shooting {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(320px);
+    }
+}
+
+.star:nth-child(1) {
+    top: calc(40% - 100px);
+    left: calc(80% - 300px);
+    animation-delay: 1650ms;
+}
+
+.star:nth-child(1)::before,
+.star:nth-child(1)::after {
+    animation-delay: 1650ms;
+}
+
+.star:nth-child(2) {
+    top: calc(60% - -50px);
+    left: calc(60% - 190px);
+    animation-delay: 350ms;
+}
+
+.star:nth-child(2)::before,
+.star:nth-child(2)::after {
+    animation-delay: 350ms;
+}
+
+.star:nth-child(3) {
+    top: calc(45% - -90px);
+    left: calc(30% - 200px);
+    animation-delay: 400ms;
+}
+
+.star:nth-child(3)::before,
+.star:nth-child(3)::after {
+    animation-delay: 4 00ms;
+}
+
+.star:nth-child(4) {
+    top: calc(70% - 50px);
+    left: calc(30% - 250px);
+    animation-delay: 4700ms;
+}
+
+.star:nth-child(4)::before,
+.star:nth-child(4)::after {
+    animation-delay: 4700ms;
+}
+
+.star:nth-child(5) {
+    top: calc(75% - -190px);
+    left: calc(16% - 200px);
+    animation-delay: 2100ms;
+}
+
+.star:nth-child(5)::before,
+.star:nth-child(5)::after {
+    animation-delay: 2100ms;
+}
+
+.gifts {
+    margin-top: 50%;
+}
+
+.timer {
+  display: grid;
+  grid-template-columns: 4.5rem 0.5rem 4.5rem 0.5rem 4.5rem 0.5rem 4.5rem;
+  font-size: 3rem;
+  justify-items: center;
+  justify-content: center;
+  margin-top: -600px;
+  color: #ffffff;
+}
+
+.timer__item {
+  position: relative;
+}
+
+.timer__item::before {
+  content: attr(data-title);
+  display: block;
+  position: absolute;
+  bottom: -0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.875rem;
+  color:  #ffffff;
+}
+
+    #fireworkButton {
+        position: fixed;
+        top: 60%;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10000; /* Выше всех элементов */
+        padding: 14px 28px;
+        font-size: 20px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(45deg, #ff3366, #6633ff);
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        font-family: Arial, sans-serif;
+    }
+    #fireworkButton:hover {
+        transform: translateX(-50%) scale(1.08);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+    #canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: -1000; /* Ниже кнопки, но выше контента */
+        pointer-events: none; /* Полностью пропускает клики */
+        background: transparent; /* Гарантированная прозрачность */
+    }
+
+.site-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px 20px 80px; /* Увеличили левый отступ для кнопки */
+}
+
+.content-placeholder {
+    height: 1500px;
+    background: linear-gradient(to bottom, transparent, #e0e0e0);
+    margin-top: 20px;
+}
+
+/* Стили генератора */
+.promo-mini-container {
+    position: fixed;
+    transform: translateY(-50%) translateX(-50%)
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.promo-generator-btn {
+    background: linear-gradient(135deg, #FF6B6B, #EE5A24);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(238, 90, 36, 0.3);
+    transition: all 0.3s;
+    white-space: nowrap;
+    position: relative;
+    z-index: 1001;
+}
+
+.promo-generator-btn:hover {
+    transform: translateY(-2px) translateX(0);
+    box-shadow: 0 6px 20px rgba(238, 90, 36, 0.4);
+}
+
+.promo-window {
+    display: none;
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    width: 280px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    border: 1px solid #ddd;
+    position: absolute;
+    left: calc(100% + 10px);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1000;
+}
+
+/* Стрелка от кнопки к окну */
+.promo-window::before {
+    content: '';
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    border-width: 10px;
+    border-style: solid;
+    border-color: transparent white transparent transparent;
+    filter: drop-shadow(-2px 0 2px rgba(0,0,0,0.1));
+}
+
+.promo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.promo-title {
+    margin: 0;
+    font-size: 18px;
+    color: #333;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #999;
+    line-height: 1;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+}
+
+.close-btn:hover {
+    color: #333;
+}
+
+.promo-display {
+    background: #f8f9fa;
+    border: 2px dashed #dee2e6;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    font-family: 'Courier New', monospace;
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15px;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    word-break: break-all;
+}
+
+.generate-btn, .copy-btn {
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 8px;
+}
+
+.generate-btn {
+    background: linear-gradient(135deg, #4ECDC4, #44A08D);
+    color: white;
+}
+
+.generate-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(68, 160, 141, 0.3);
+}
+
+.copy-btn {
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    color: white;
+}
+
+.copy-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+}
+
+.copy-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.copy-btn.copied {
+    background: linear-gradient(135deg, #00b894, #00a085);
+}
+
+.promo-info {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #666;
+    text-align: center;
+}
+
+/* Анимации */
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(-50%) translateX(-10px); }
+    to { opacity: 1; transform: translateY(-50%) translateX(0); }
+}
+
+.promo-window {
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.generating {
+    animation: pulse 0.6s infinite;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .site-content {
+        padding-left: 20px;
+        padding-top: 100px;
+    }
+    
+    .promo-mini-container {
+        left: 10px;
+        top: 20px;
+        transform: none;
+        flex-direction: row;
+        align-items: center;
+    }
+    
+    .promo-window {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: calc(100vw - 40px);
+        max-width: 300px;
+    }
+    
+    .promo-window::before {
+        display: none;
+    }
+    
+    .promo-generator-btn {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+}
+
+.quest-launcher {
+            position: fixed;
+            left: 43.76%;
+            top: 55%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .quest-launcher-btn {
+            background: linear-gradient(135deg, #FF6B6B, #EE5A24);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 14px 28px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(238, 90, 36, 0.3);
+            transition: all 0.3s;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            position: relative;
+            z-index: 1001;
+        }
+        
+        .quest-launcher-btn:hover {
+            transform: translateY(-2px) translateX(0);
+            box-shadow: 0 6px 20px rgba(238, 90, 36, 0.4);
+            background: linear-gradient(135deg, #FF8E53, #FF6B35);
+        }
+        
+        .quest-launcher-btn:active {
+            transform: translateY(0);
+        }
+        
+        .quest-tooltip {
+            display: none;
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            width: 250px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border: 1px solid #ddd;
+            position: absolute;
+            left: calc(100% + 10px);
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .quest-tooltip::before {
+            content: '';
+            position: absolute;
+            right: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            border-width: 10px;
+            border-style: solid;
+            border-color: transparent white transparent transparent;
+            filter: drop-shadow(-2px 0 2px rgba(0,0,0,0.1));
+        }
+        
+        .quest-tooltip h3 {
+            margin: 0 0 10px 0;
+            color: #333;
+            font-size: 16px;
+        }
+        
+        .quest-tooltip p {
+            margin: 0;
+            color: #666;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .quest-launcher:hover .quest-tooltip {
+            display: block;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50%) translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(-50%) translateX(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .quest-launcher-btn.pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .quest-launcher {
+                left: 10px;
+                top: 20px;
+                transform: none;
+                flex-direction: row;
+                align-items: center;
+            }
+            
+            .quest-launcher-btn {
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+            
+            .quest-tooltip {
+                position: fixed;
+                left: 50%;
+                top: 80px;
+                transform: translateX(-50%);
+                width: calc(100vw - 40px);
+                max-width: 300px;
+            }
+            
+            .quest-tooltip::before {
+                display: none;
+            }
+        }

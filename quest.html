@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новогодний квест</title>
+    <link rel="stylesheet" href="quest_style.css">
+</head>
+<body>
+    <div class="quest-container">
+        <div class="quest-header">
+            <h1>🎅 Новогодний квест</h1>
+            <p class="subtitle">Помоги Деду Морозу собрать подарки!</p>
+        </div>
+        
+        <div class="quest-progress">
+            <div class="progress-line">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            
+            <div class="progress-step">
+                <div class="step-circle active" id="step1">1</div>
+                <div>Найди ключи</div>
+            </div>
+            <div class="progress-step">
+                <div class="step-circle" id="step2">2</div>
+                <div>Собери игрушку</div>
+            </div>
+            <div class="progress-step">
+                <div class="step-circle" id="step3">3</div>
+                <div>Разгадай код</div>
+            </div>
+            <div class="progress-step">
+                <div class="step-circle" id="step4">4</div>
+                <div>Доставь подарки</div>
+            </div>
+        </div>
+        
+        <div class="quest-content">
+            <!-- Задача 1 -->
+            <div class="quest-task active" id="task1">
+                <h2 class="task-title">🔑 Задача 1: Найди волшебные ключи</h2>
+                <p class="task-description">
+                    Дед Мороз потерял ключи от волшебного мешка с подарками. 
+                    Помоги найти 3 ключа, спрятанных в комнате.
+                </p>
+                
+                <div class="task-interaction">
+                    <div class="hidden-objects">
+                        <div class="object-item" data-object="key">📚 Книжная полка</div>
+                        <div class="object-item" data-object="decoy">🎄 Елка</div>
+                        <div class="object-item" data-object="key">🪑 Кресло</div>
+                        <div class="object-item" data-object="decoy">🕰️ Часы</div>
+                        <div class="object-item" data-object="key">🎁 Подарок</div>
+                        <div class="object-item" data-object="decoy">🖼️ Картина</div>
+                    </div>
+                </div>
+                
+                <div class="quest-message" id="message1">
+                    Найди 3 ключа для продолжения
+                </div>
+            </div>
+            
+            <!-- Задача 2 -->
+            <div class="quest-task" id="task2">
+                <h2 class="task-title">🧩 Задача 2: Собери новогоднюю игрушку</h2>
+                <p class="task-description">
+                    Волшебная игрушка разбилась! Собери её из 9 частей.
+                </p>
+                
+                <div class="task-interaction">
+                    <div class="puzzle-grid" id="puzzleGrid"></div>
+                </div>
+                
+                <div class="quest-message" id="message2">
+                    Собери игрушку по порядку
+                </div>
+            </div>
+            
+            <!-- Задача 3 -->
+            <div class="quest-task" id="task3">
+                <h2 class="task-title">🔢 Задача 3: Разгадай секретный код</h2>
+                <p class="task-description">
+                    Чтобы открыть дверь в мастерскую, нужно ввести правильный код.
+                    Подсказка: Сумма чисел должна равняться 25.
+                </p>
+                
+                <div class="task-interaction">
+                    <div class="puzzle-grid" style="max-width: 200px;">
+                        <div class="puzzle-piece code-digit" data-digit="7">7</div>
+                        <div class="puzzle-piece code-digit" data-digit="8">8</div>
+                        <div class="puzzle-piece code-digit" data-digit="9">9</div>
+                        <div class="puzzle-piece code-digit" data-digit="4">4</div>
+                        <div class="puzzle-piece code-digit" data-digit="5">5</div>
+                        <div class="puzzle-piece code-digit" data-digit="6">6</div>
+                        <div class="puzzle-piece code-digit" data-digit="1">1</div>
+                        <div class="puzzle-piece code-digit" data-digit="2">2</div>
+                        <div class="puzzle-piece code-digit" data-digit="3">3</div>
+                    </div>
+                    <div style="margin-top: 20px; text-align: center;">
+                        <p>Выбранные цифры: <span id="selectedCode"></span></p>
+                        <p>Сумма: <span id="codeSum">0</span></p>
+                    </div>
+                </div>
+                
+                <div class="quest-message" id="message3">
+                    Выбери цифры, чтобы сумма была 25
+                </div>
+            </div>
+            
+            <!-- Задача 4 -->
+            <div class="quest-task" id="task4">
+                <h2 class="task-title">🚀 Задача 4: Доставь подарки детям</h2>
+                <p class="task-description">
+                    Последний шаг! Распредели подарки между детьми.
+                </p>
+                
+                <div class="task-interaction">
+                    <div class="children-container">
+                        <div class="gift-dropzone" data-child="1">
+                            <div class="child-name">👦 Матвей</div>
+                            <div class="gift-slot">🎁</div>
+                        </div>
+                        <div class="gift-dropzone" data-child="2">
+                            <div class="child-name">👧 София</div>
+                            <div class="gift-slot">🎁</div>
+                        </div>
+                        <div class="gift-dropzone" data-child="3">
+                            <div class="child-name">👦 Артём</div>
+                            <div class="gift-slot">🎁</div>
+                        </div>
+                    </div>
+                    
+                    <div class="gifts-container">
+                        <div class="draggable-gift" draggable="true">🎁 Подарок 1</div>
+                        <div class="draggable-gift" draggable="true">🎁 Подарок 2</div>
+                        <div class="draggable-gift" draggable="true">🎁 Подарок 3</div>
+                    </div>
+                </div>
+                
+                <div class="quest-message" id="message4">
+                    Перетащи все подарки к детям
+                </div>
+            </div>
+            
+            <!-- Экран награды -->
+            <div class="reward-screen" id="rewardScreen">
+                <h2>🎉 ПОЗДРАВЛЯЕМ! 🎉</h2>
+                <p class="reward-text">
+                    Вы успешно завершили новогодний квест!
+                </p>
+                <div class="reward-code">
+                    <p>🎁 Ваша награда: <strong>Специальный промокод</strong></p>
+                    <div class="promo-code">QUEST-COMPLETED-2024</div>
+                    <p>🎄 С Новым Годом! Спасибо, что помогли Деду Морозу!</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="inventory" id="inventory">
+            <div class="inventory-title">📦 Инвентарь:</div>
+        </div>
+        
+        <div class="quest-actions">
+            <button class="quest-btn restart" id="restartBtn">
+                🔄 Начать заново
+            </button>
+            <button class="quest-btn next" id="nextBtn" disabled>
+                Далее ➔
+            </button>
+        </div>
+    </div>
+
+    <script src="quest_js.js"></script>
+</body>
+</html>
